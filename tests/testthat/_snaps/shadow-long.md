@@ -5,7 +5,7 @@
     Output
       # A tibble: 5,888 x 4
          variable   value        variable_NA   value_NA
-         <chr>      <chr>        <chr>         <fct>   
+         <chr>      <chr>        <chr>         <shade> 
        1 year       1997         year_NA       !NA     
        2 latitude   0            latitude_NA   !NA     
        3 longitude  -110         longitude_NA  !NA     
@@ -25,7 +25,7 @@
     Output
       # A tibble: 5,888 x 4
          variable     value variable_NA   value_NA
-         <chr>        <dbl> <chr>         <fct>   
+         <chr>        <dbl> <chr>         <shade> 
        1 year       1997    year_NA       !NA     
        2 latitude      0    latitude_NA   !NA     
        3 longitude  -110    longitude_NA  !NA     
@@ -45,7 +45,7 @@
     Output
       # A tibble: 1,472 x 4
          variable   value       variable_NA   value_NA
-         <chr>      <chr>       <chr>         <fct>   
+         <chr>      <chr>       <chr>         <shade> 
        1 air_temp_c 27.14999962 air_temp_c_NA !NA     
        2 humidity   79.59999847 humidity_NA   !NA     
        3 air_temp_c 27.02000046 air_temp_c_NA !NA     
@@ -65,7 +65,7 @@
     Output
       # A tibble: 1,472 x 4
          variable   value variable_NA   value_NA
-         <chr>      <dbl> <chr>         <fct>   
+         <chr>      <dbl> <chr>         <shade> 
        1 air_temp_c  27.1 air_temp_c_NA !NA     
        2 humidity    79.6 humidity_NA   !NA     
        3 air_temp_c  27.0 air_temp_c_NA !NA     

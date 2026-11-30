@@ -8,11 +8,65 @@
 #' @noRd
 new_shade <- function(x, extra_levels = NULL) {
   if (!is.factor(x)) {
-    rlang::abort(msg = "input to shade must be a factor")
+    rlang::abort(message = "input to shade must be a factor")
   }
 
-  levels(x) <- union(levels(x), glue::glue("NA_{extra_levels}"))
-  structure(x, class = c("shade", "factor"))
+  levels <- union(levels(x), sprintf("NA_%s", extra_levels))
+  vctrs::new_factor(vctrs::vec_data(x), levels = levels, class = "shade")
+}
+
+#' @export
+c.shade <- function(..., recursive = FALSE, use.names = TRUE) {
+  name_spec <- if (use.names) NULL else rlang::zap()
+  vctrs::vec_c(..., .name_spec = name_spec, .error_call = rlang::current_env())
+}
+
+# without this, pillar's type_sum() method for factors labels shades <fct>
+#' @exportS3Method pillar::type_sum
+type_sum.shade <- function(x) {
+  "shade"
+}
+
+#' @exportS3Method vctrs::vec_ptype2
+vec_ptype2.shade.shade <- function(x, y, ...) {
+  new_shade(factor(levels = union(levels(x), levels(y))))
+}
+
+#' @exportS3Method vctrs::vec_cast
+vec_cast.shade.shade <- function(x, to, ...) {
+  if (identical(levels(x), levels(to))) {
+    return(x)
+  }
+  codes <- match(levels(x), levels(to))[vctrs::vec_data(x)]
+  lossy <- !is.na(x) & is.na(codes)
+  out <- new_shade(vctrs::new_factor(codes, levels = levels(to)))
+  vctrs::maybe_lossy_cast(out, x, to, lossy, loss_type = "generality", ...)
+}
+
+#' @exportS3Method vctrs::vec_ptype2
+vec_ptype2.shade.factor <- function(x, y, ...) {
+  factor(levels = union(levels(x), levels(y)))
+}
+
+#' @exportS3Method vctrs::vec_ptype2
+vec_ptype2.factor.shade <- vec_ptype2.shade.factor
+
+#' @exportS3Method vctrs::vec_cast
+vec_cast.factor.shade <- function(x, to, ...) {
+  vctrs::vec_cast(structure(x, class = "factor"), to, ...)
+}
+
+#' @exportS3Method vctrs::vec_ptype2
+vec_ptype2.shade.character <- function(x, y, ...) {
+  character()
+}
+
+#' @exportS3Method vctrs::vec_ptype2
+vec_ptype2.character.shade <- vec_ptype2.shade.character
+
+#' @exportS3Method vctrs::vec_cast
+vec_cast.character.shade <- function(x, to, ...) {
+  as.character(x)
 }
 
 #' Detect if this is a shade

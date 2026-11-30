@@ -1,5 +1,7 @@
 # naniar (development version)
 
+- Shades are now built with vctrs, so they keep their class and levels when combined with `c()`, `bind_rows()`, `if_else()` or `pivot_longer()`, and print as `<shade>` in tibbles. `shadow_long()` now returns `value_NA` as a shade. Combining a shade with a factor or a character vector now gives a factor or a character vector, instead of an error. `c()` with a shade and a number now gives an error, where it used to return the factor codes. #264
+
 # naniar 1.1.0 "Prince Caspian"
 
 ## New

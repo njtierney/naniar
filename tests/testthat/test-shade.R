@@ -65,3 +65,36 @@ test_that("shade returns the correct values with list columns", {
     shade(list(3, list(1), c(2, 3), list()), broken = 3)
   )
 })
+
+test_that("shades combine into a shade with every level", {
+  broken <- shade(c(1, -99), broken = -99)
+  plain <- shade(c(NA, 2))
+
+  expect_identical(c(broken, plain), shade(c(1, -99, NA, 2), broken = -99))
+})
+
+test_that("a shade can't be cast to a shade without its levels", {
+  broken <- shade(c(1, -99), broken = -99)
+  plain <- shade(c(NA, 2))
+
+  expect_error(
+    vctrs::vec_cast(broken, plain),
+    class = "vctrs_error_cast_lossy"
+  )
+})
+
+test_that("a shade combined with a factor or a character vector gives that type", {
+  plain <- shade(c(NA, 2))
+  letter <- factor("a")
+
+  expect_identical(
+    vctrs::vec_c(plain, letter),
+    factor(c("NA", "!NA", "a"), levels = c("!NA", "NA", "a"))
+  )
+  expect_identical(
+    vctrs::vec_c(letter, plain),
+    factor(c("a", "NA", "!NA"), levels = c("a", "!NA", "NA"))
+  )
+  expect_identical(vctrs::vec_c(plain, "a"), c("NA", "!NA", "a"))
+  expect_identical(vctrs::vec_c("a", plain), c("a", "NA", "!NA"))
+})

@@ -294,7 +294,7 @@ pct_complete(airquality)
 # Numerical summaries for missing data
 
 naniar provides numerical summaries of missing data, that follow a
-consistent rule that uses a syntax begining with `miss_`. Summaries
+consistent rule that uses a syntax beginning with `miss_`. Summaries
 focussing on variables or a single selected variable, start with
 `miss_var_`, and summaries for cases (the initial collected row order of
 the data), they start with `miss_case_`. All of these functions that

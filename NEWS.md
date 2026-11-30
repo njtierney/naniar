@@ -485,7 +485,7 @@ style.
   each level of a factor. This feature was very kindly contributed by 
   [Colin Fay](https://github.com/ColinFay).
 - `gg_miss_` functions now return a ggplot object, which behave as such. 
-  `gg_miss_` basic themes can be overriden with ggplot functions. This fix
+  `gg_miss_` basic themes can be overridden with ggplot functions. This fix
   was very kindly contributed by [Colin Fay](https://github.com/ColinFay).
 - removed defunct functions as per #63
 - made `add_*` functions handle bare unqouted names where appropriate as per #61

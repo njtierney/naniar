@@ -169,3 +169,89 @@ which_are_shade <- function(.tbl) {
   test_if_dataframe(.tbl)
   which(are_shade(.tbl))
 }
+
+#' @exportS3Method vctrs::vec_ptype2
+vec_ptype2.shade <- function(x, y, ..., x_arg = "", y_arg = "") {
+  UseMethod("vec_ptype2.shade", y)
+}
+
+#' @export
+vec_ptype2.shade.default <- function(x, y, ..., x_arg = "", y_arg = "") {
+  vctrs::vec_default_ptype2(x, y, ..., x_arg = x_arg, y_arg = y_arg)
+}
+
+#' @export
+vec_ptype2.shade.shade <- function(x, y, ...) {
+  new_shade(
+    vctrs::vec_ptype2(
+      structure(x, class = "factor"),
+      structure(y, class = "factor"),
+      ...
+    )
+  )
+}
+
+#' @export
+vec_ptype2.shade.factor <- function(x, y, ...) {
+  vctrs::vec_ptype2(structure(x, class = "factor"), y, ...)
+}
+
+#' @exportS3Method vctrs::vec_ptype2.factor
+vec_ptype2.factor.shade <- function(x, y, ...) {
+  vctrs::vec_ptype2(x, structure(y, class = "factor"), ...)
+}
+
+#' @export
+vec_ptype2.shade.character <- function(x, y, ...) {
+  character()
+}
+
+#' @exportS3Method vctrs::vec_ptype2.character
+vec_ptype2.character.shade <- function(x, y, ...) {
+  character()
+}
+
+#' @exportS3Method vctrs::vec_cast
+vec_cast.shade <- function(x, to, ...) {
+  UseMethod("vec_cast.shade")
+}
+
+#' @export
+vec_cast.shade.default <- function(x, to, ...) {
+  vctrs::vec_default_cast(x, to, ...)
+}
+
+#' @export
+vec_cast.shade.shade <- function(x, to, ...) {
+  new_shade(
+    vctrs::vec_cast(
+      structure(x, class = "factor"),
+      structure(to, class = "factor"),
+      ...
+    )
+  )
+}
+
+#' @export
+vec_cast.shade.factor <- function(x, to, ...) {
+  new_shade(
+    vctrs::vec_cast(x, structure(to, class = "factor"), ...)
+  )
+}
+
+#' @exportS3Method vctrs::vec_cast.factor
+vec_cast.factor.shade <- function(x, to, ...) {
+  vctrs::vec_cast(structure(x, class = "factor"), to, ...)
+}
+
+#' @export
+vec_cast.shade.character <- function(x, to, ...) {
+  new_shade(
+    vctrs::vec_cast(x, structure(to, class = "factor"), ...)
+  )
+}
+
+#' @exportS3Method vctrs::vec_cast.character
+vec_cast.character.shade <- function(x, to, ...) {
+  as.character(x)
+}

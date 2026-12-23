@@ -65,3 +65,33 @@ test_that("shade returns the correct values with list columns", {
     shade(list(3, list(1), c(2, 3), list()), broken = 3)
   )
 })
+
+test_that("shade class is preserved across vctrs and dplyr row-binding", {
+  s_plain <- shade(c(1, NA))
+  s_extra <- shade(c(2, NA), broken = 2)
+
+  combined <- vctrs::vec_c(s_plain, s_extra)
+  expect_s3_class(combined, c("shade", "factor"), exact = TRUE)
+  expect_equal(levels(combined), c("!NA", "NA", "NA_broken"))
+  expect_equal(as.character(combined), c("!NA", "NA", "NA_broken", "NA"))
+
+  with_na <- vctrs::vec_c(NA, s_plain)
+  expect_s3_class(with_na, c("shade", "factor"), exact = TRUE)
+
+  expect_equal(
+    vctrs::vec_c(s_plain, factor("other")),
+    factor(c("!NA", "NA", "other"), levels = c("!NA", "NA", "other"))
+  )
+  expect_equal(vctrs::vec_c(s_plain, "other"), c("!NA", "NA", "other"))
+  expect_equal(
+    vctrs::vec_cast(c("!NA", "NA"), s_plain),
+    shade(c(1, NA))
+  )
+
+  d1 <- nabular(tibble::tibble(x = c(1, NA)))
+  d2 <- nabular(tibble::tibble(x = c(2, NA))) %>%
+    recode_shadow(x = .where(x == 2 ~ "broken"))
+  bound <- dplyr::bind_rows(d1, d2)
+  expect_s3_class(bound$x_NA, c("shade", "factor"), exact = TRUE)
+  expect_equal(levels(bound$x_NA), c("!NA", "NA", "NA_broken"))
+})

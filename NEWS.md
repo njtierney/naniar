@@ -1,5 +1,7 @@
 # naniar (development version)
 
+- Preserve the `shade` class across `vctrs` operations (including grouped `recode_shadow()`) by implementing `vec_ptype2` and `vec_cast` S3 methods for `shade`, and update `vdiffr` visual snapshots for `ggplot2` 4.0 (#353).
+
 # naniar 1.1.0 "Prince Caspian"
 
 ## New
